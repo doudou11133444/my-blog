@@ -1,0 +1,118 @@
+/* 样式 */
+:root {
+  --bg: #f8f9fa;
+  --card: #fff;
+  --text: #222;
+  --accent: #3b82f6;
+  --border: #e5e7eb;
+  --radius: 12px;
+  --shadow: 0 4px 15px rgba(0,0,0,0.08);
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+[data-theme="dark"] {
+  --bg: #0f1117;
+  --card: #1a1f2e;
+  --text: #f1f5f9;
+  --border: #334155;
+  --shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+* { box-sizing: border-box; }
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  margin: 0;
+  padding: 0;
+  line-height: 1.6;
+}
+.topbar {
+  background: var(--card);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 24px;
+  border-bottom: 1px solid var(--border);
+}
+.brand {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-decoration: none;
+}
+nav a {
+  margin-left: 24px;
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 500;
+}
+nav a.active {
+  color: var(--accent);
+  border-bottom: 2px solid var(--accent);
+}
+.hero {
+  padding: 40px 24px;
+  text-align: center;
+  background: linear-gradient(135deg, var(--accent), #6366f1);
+  color: #fff;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  padding: 40px 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 28px;
+  border: 1px solid var(--border);
+}
+.card h2 { margin-top: 0; color: var(--accent); }
+.clock-time { font-size: 2.8rem; font-weight: 600; margin: 0 0 8px; }
+.clock-date { font-size: 1.1rem; opacity: 0.85; }
+.todo-form { display: flex; margin-bottom: 12px; }
+.todo-form input { flex: 1; padding: 10px 14px; border: 1px solid var(--border); border-radius: var(--radius); }
+.todo-list { list-style: none; padding: 0; margin: 0; }
+.todo-list li { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+.todo-list li.done label { text-decoration: line-through; opacity: 0.6; }
+.todo-list input[type=checkbox] { accent-color: var(--accent); }
+.bm-form { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.bm-form input { padding: 10px 14px; border: 1px solid var(--border); border-radius: var(--radius); }
+.bm-list { list-style: none; padding: 0; margin: 0; }
+.bm-list li { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border); }
+.bm-list a { color: var(--accent); text-decoration: none; }
+.note-area { width: 100%; height: 240px; border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; resize: vertical; }
+.post-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+.post-card { display: block; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; text-decoration: none; color: inherit; }
+.post-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.post-card time { display: block; font-size: 0.9rem; color: var(--accent); margin-bottom: 4px; }
+.post-list .empty { grid-column: 1 / -1; text-align: center; padding: 40px; }
+.page-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+.page-head h1 { margin: 0; }
+.page { max-width: 800px; margin: 0 auto; padding: 40px 24px; }
+.page h1 { margin-top: 0; }
+.post .back { margin-bottom: 16px; }
+.post .back a { color: var(--accent); }
+.content { font-size: 1.05rem; line-height: 1.8; }
+.content h2, .content h3, .content h4 { margin-top: 2em; margin-bottom: 0.5em; }
+.content blockquote { border-left: 5px solid var(--accent); margin: 1.5em 0; padding: 0 0 0 1em; }
+.content ul, .content ol { padding-left: 1.5em; margin: 1em 0; }
+.content li { margin: 0.4em 0; }
+.footer {
+  text-align: center;
+  padding: 24px;
+  color: #888;
+  font-size: 0.9rem;
+  border-top: 1px solid var(--border);
+}
+@media (max-width: 640px) {
+  .grid { grid-template-columns: 1fr; }
+  .post-list { grid-template-columns: 1fr; }
+}
